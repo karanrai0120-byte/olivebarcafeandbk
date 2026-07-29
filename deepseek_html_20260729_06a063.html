@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olive Cafe & Bar, BKC - Mediterranean Fine Dining in Mumbai</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Olive Cafe & Bar, BKC - Authentic Mediterranean cuisine in Mumbai's Bandra Kurla Complex. Experience fine dining at Avenue 3 with our signature dishes.">
+    <meta name="keywords" content="Olive Cafe, BKC restaurant, Mediterranean food Mumbai, fine dining BKC, Olive Bar">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Olive Cafe & Bar, BKC - Mediterranean Fine Dining">
+    <meta property="og:description" content="Experience the best Mediterranean cuisine in Mumbai's BKC. Book your table now!">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:url" content="https://olivecafebarbkc.com">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --primary: #8B7355;
+            --primary-dark: #6B5A42;
+            --secondary: #C5A882;
+            --accent: #B8860B;
+            --accent-light: #D4A843;
+            --bg-cream: #FDF8F3;
+            --text-dark: #2C1810;
+            --text-light: #FDF8F3;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--secondary);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(253, 248, 243, 0.98);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .btn-reserve {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .nav-links .btn-reserve:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.3);
+        }
+
+        .nav-links .btn-reserve::after {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--text-dark);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(44, 24, 16, 0.7), rgba(139, 115, 85, 0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 120px 20px 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-light);
+        }
+
+        .hero-content .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-content .sub-tagline {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(184, 134, 11, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 16px 40px;
+            background: transparent;
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--text-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats {
+            padding: 60px 0;
+            background: white;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--text-dark);
+            font-weight: 500;
+            opacity: 0.7;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-header .subtitle {
+            color: var(--text-dark);
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+
+        /* ===== FEATURED DISHES CAROUSEL ===== */
+        .dishes-carousel {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 30px;
+        }
+
+        .dish-card {
+            min-width: calc(33.333% - 20px);
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .dish-card .dish-info {
+            padding: 20px;
+        }
+
+        .dish-card .dish-info h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .dish-card .dish-info p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .dish-card .dish-info .price {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .carousel-dots button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            background: var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-dots button.active {
+            background: var(--primary);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-cream);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateX(5px);
+        }
+
+        .testimonial-card .stars {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .testimonial-card .role {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* ===== ABOUT PAGE ===== */
+        .about-hero {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item .year {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .timeline-item p {
+            opacity: 0.8;
+        }
+
+        /* ===== MENU PAGE ===== */
+        .menu-hero {
+            padding: 140px 0 40px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .menu-filters {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .menu-filters button {
+            padding: 10px 25px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--text-dark);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .menu-filters button.active,
+        .menu-filters button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-search {
+            max-width: 400px;
+            margin: 0 auto 30px;
+        }
+
+        .menu-search input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--secondary);
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .menu-search input:focus {
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .menu-item .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-chef {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-new {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-item .item-info {
+            padding: 20px;
+        }
+
+        .menu-item .item-info .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .menu-item .item-info .item-header h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .menu-item .item-info .item-header .price {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .menu-item .item-info p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .veg-indicator {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid green;
+            margin-right: 5px;
+        }
+
+        .veg-indicator.non-veg {
+            border-color: red;
+            background: red;
+        }
+
+        .veg-indicator.veg {
+            background: green;
+        }
+
+        .menu-pdf-btn {
+            display: inline-block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .menu-pdf-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-hero {
+            padding: 140px 0 40px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .gallery-masonry {
+            column-count: 3;
+            column-gap: 20px;
+            padding: 40px 0;
+        }
+
+        .gallery-masonry .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .gallery-masonry .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-masonry .gallery-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .gallery-masonry .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 20px 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-masonry .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* ===== RESERVATION ===== */
+        .reservation-hero {
+            padding: 140px 0 40px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .reservation-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0d5cc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .guest-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .guest-control button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: transparent;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .guest-control button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .guest-control span {
+            font-size: 1.5rem;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-hero {
+            padding: 140px 0 40px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 60px 0;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e0d5cc;
+            padding: 15px 0;
+        }
+
+        .faq-item .faq-question {
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--text-dark);
+            color: var(--bg-cream);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .footer p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        .footer .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* ===== FLOATING BUTTONS ===== */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.6);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-masonry {
+                column-count: 2;
+            }
+            .dish-card {
+                min-width: calc(50% - 15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-cream);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content .tagline {
+                font-size: 1.2rem;
+            }
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .gallery-masonry {
+                column-count: 1;
+            }
+            .dish-card {
+                min-width: 100%;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .reservation-form {
+                padding: 20px;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader">
+    <div class="loader"></div>
+</div>
+
+<!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+<a href="https://wa.me/919876543210" class="floating-whatsapp" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="#" class="logo">
+            <i class="fas fa-utensils"></i>
+            Olive Cafe & Bar
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reservation">Reservation</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#reservation" class="btn-reserve">Book a Table</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Olive <span>Cafe & Bar</span></h1>
+        <p class="tagline">Where Mediterranean Meets Mumbai</p>
+        <p class="sub-tagline">Experience authentic Mediterranean cuisine in the heart of BKC</p>
+        <div class="hero-buttons">
+            <a href="#reservation" class="btn-primary">Reserve a Table</a>
+            <a href="#menu" class="btn-secondary">View Menu</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>Est. 2010</h3>
+                <p>Years of Excellence</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Signature Dishes</p>
+            </div>
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Awards Won</p>
+            </div>
+            <div class="stat-item">
+                <h3>10K+</h3>
+                <p>Happy Customers</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED DISHES ===== -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Signature Dishes</h2>
+            <div class="divider"></div>
+            <p class="subtitle">Chef's special creations that define our culinary excellence</p>
+        </div>
+        <div class="dishes-carousel" id="dishesCarousel">
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Dishes will be inserted by JavaScript -->
+            </div>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Our Guests Say</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"The best Mediterranean food in Mumbai! The ambiance is elegant and the service is impeccable. Highly recommend the Lamb Kofta."</p>
+                <p class="author">Priya Sharma</p>
+                <p class="role">Food Critic, Mumbai</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Olive Cafe & Bar is my go-to place for business lunches. The truffle mushroom risotto is divine and the staff is always attentive."</p>
+                <p class="author">Rahul Mehta</p>
+                <p class="role">CEO, TechStart India</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"A hidden gem in BKC! The outdoor seating is perfect for evenings. Their cocktails are innovative and the desserts are to die for."</p>
+                <p class="author">Sneha Patel</p>
+                <p class="role">Food Blogger</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT PAGE ===== -->
+<section id="about" class="about-hero">
+    <div class="container">
+        <h1>About Us</h1>
+        <p style="opacity:0.8; max-width:600px; margin:10px auto;">Discover the story behind Olive Cafe & Bar</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="about-grid">
+            <div>
+                <h2 style="color: var(--primary); font-size: 2.5rem;">Our Story</h2>
+                <p style="margin: 20px 0; line-height: 1.8;">
+                    Nestled in the bustling Avenue 3 of Bandra Kurla Complex, Olive Cafe & Bar brings the sun-kissed flavors of the Mediterranean to Mumbai's corporate hub. Since 2010, we've been serving authentic Mediterranean cuisine with a contemporary twist, using the freshest ingredients sourced from local farms and global markets.
+                </p>
+                <p style="margin-bottom:20px; line-height:1.8;">
+                    Our philosophy is simple - create unforgettable dining experiences through exceptional food, warm hospitality, and an ambiance that transports you to the shores of the Mediterranean.
+                </p>
+                <h3 style="color: var(--primary);">Our Philosophy</h3>
+                <p style="margin: 10px 0; line-height:1.8;">
+                    <i class="fas fa-leaf" style="color: var(--accent);"></i> Farm-to-table concept - We source ingredients directly from local farmers and producers, ensuring the freshest and most sustainable produce.
+                </p>
+                <p style="margin: 10px 0; line-height:1.8;">
+                    <i class="fas fa-heart" style="color: var(--accent);"></i> Passion for excellence - Every dish is crafted with love and attention to detail.
+                </p>
+                <p style="margin: 10px 0; line-height:1.8;">
+                    <i class="fas fa-globe" style="color: var(--accent);"></i> Global inspiration - Our menu draws from the rich culinary traditions of Greece, Italy, Spain, Morocco, and beyond.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Olive Cafe & Bar Interior">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="section" style="background: white;">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Journey</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="timeline" style="max-width:800px; margin:0 auto;">
+            <div class="timeline-item">
+                <span class="year">2010</span>
+                <p>Olive Cafe & Bar opens its doors in BKC, Mumbai, with a vision to bring Mediterranean cuisine to India.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2013</span>
+                <p>Expanded our menu with authentic Moroccan and Spanish dishes, receiving critical acclaim.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2016</span>
+                <p>Won the "Best Mediterranean Restaurant" award at the Mumbai Food Awards.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2019</span>
+                <p>Launched our outdoor terrace dining experience, becoming a favorite spot for BKC professionals.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2022</span>
+                <p>Introduced our signature cocktail menu and live music events on weekends.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2024</span>
+                <p>Celebrated 14 years of culinary excellence with a menu refresh and new chef collaborations.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2026</span>
+                <p>Continuing our legacy of innovation and excellence in the heart of Mumbai.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MENU PAGE ===== -->
+<section id="menu" class="menu-hero">
+    <div class="container">
+        <h1>Our Menu</h1>
+        <p style="opacity:0.8; max-width:600px; margin:10px auto;">A culinary journey through the Mediterranean</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="menu-search">
+            <input type="text" id="menuSearch" placeholder="Search for dishes..." aria-label="Search menu">
+        </div>
+        <div class="menu-filters" id="menuFilters">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="Starters">Starters</button>
+            <button data-filter="Main Course">Main Course</button>
+            <button data-filter="Desserts">Desserts</button>
+            <button data-filter="Bar">Bar</button>
+            <button data-filter="Beverages">Beverages</button>
+        </div>
+        <div class="text-center">
+            <button class="menu-pdf-btn" onclick="downloadMenu()">
+                <i class="fas fa-file-pdf"></i> Download Full Menu (PDF)
+            </button>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be inserted by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALLERY PAGE ===== -->
+<section id="gallery" class="gallery-hero">
+    <div class="container">
+        <h1>Gallery</h1>
+        <p style="opacity:0.8; max-width:600px; margin:10px auto;">A visual tour of Olive Cafe & Bar</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="menu-filters" id="galleryFilters">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="interior">Interior</button>
+            <button data-filter="food">Food</button>
+            <button data-filter="events">Events</button>
+            <button data-filter="bar">Bar</button>
+            <button data-filter="outdoor">Outdoor</button>
+        </div>
+        <div class="gallery-masonry" id="galleryMasonry">
+            <!-- Gallery items will be inserted by JavaScript -->
+        </div>
+        <div class="text-center mt-20">
+            <a href="https://instagram.com" target="_blank" class="btn-primary" style="display:inline-block;">
+                <i class="fab fa-instagram"></i> Follow us on Instagram
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== RESERVATION PAGE ===== -->
+<section id="reservation" class="reservation-hero">
+    <div class="container">
+        <h1>Reserve a Table</h1>
+        <p style="opacity:0.8; max-width:600px; margin:10px auto;">Book your dining experience at Olive Cafe & Bar</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="reservation-form">
+            <h2 style="text-align:center; color: var(--primary);">Make a Reservation</h2>
+            <p style="text-align:center; opacity:0.7; margin-bottom:30px;">Fill in the details below and we'll confirm your booking</p>
+            
+            <form id="reservationForm" onsubmit="handleReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resDate">Date</label>
+                        <input type="date" id="resDate" required min="2026-07-30">
+                    </div>
+                    <div class="form-group">
+                        <label for="resTime">Time</label>
+                        <select id="resTime" required>
+                            <option value="">Select time</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="13:30">1:30 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="18:30">6:30 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="19:30">7:30 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                            <option value="21:30">9:30 PM</option>
+                            <option value="22:00">10:00 PM</option>
+                            <option value="22:30">10:30 PM</option>
+                            <option value="23:00">11:00 PM</option>
+                            <option value="23:30">11:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <div class="guest-control">
+                        <button type="button" onclick="updateGuests(-1)">-</button>
+                        <span id="guestCount">2</span>
+                        <button type="button" onclick="updateGuests(1)">+</button>
+                    </div>
+                    <input type="hidden" id="guests" value="2">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resSection">Section Preference</label>
+                        <select id="resSection">
+                            <option value="indoor">Indoor</option>
+                            <option value="outdoor">Outdoor</option>
+                            <option value="private">Private Dining</option>
+                            <option value="bar">Bar Area</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resOccasion">Special Occasion</label>
+                        <select id="resOccasion">
+                            <option value="none">None</option>
+                            <option value="birthday">Birthday</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="business">Business Meeting</option>
+                            <option value="date">Date Night</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="resDietary">Dietary Preferences</label>
+                    <select id="resDietary">
+                        <option value="none">None</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten">Gluten-Free</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resName">Full Name *</label>
+                        <input type="text" id="resName" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="resPhone">Phone Number *</label>
+                        <input type="tel" id="resPhone" required placeholder="+91 98765 43210">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="resEmail">Email Address</label>
+                    <input type="email" id="resEmail" placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="resRequests">Special Requests</label>
+                    <textarea id="resRequests" placeholder="Any special requests or dietary requirements..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </form>
+            
+            <div style="margin-top:30px; padding:20px; background:var(--bg-cream); border-radius:8px;">
+                <h4 style="color:var(--primary);">Cancellation Policy</h4>
+                <p style="font-size:0.95rem; opacity:0.8;">Please cancel at least 2 hours in advance to avoid a cancellation fee. For private dining, 24 hours notice is required.</p>
+            </div>
+            
+            <div style="margin-top:20px; text-align:center;">
+                <p style="opacity:0.7; font-size:0.9rem;">
+                    <i class="fas fa-clock"></i> Waitlist available if fully booked
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT PAGE ===== -->
+<section id="contact" class="contact-hero">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p style="opacity:0.8; max-width:600px; margin:10px auto;">We'd love to hear from you</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+            <div>
+                <h3 style="color:var(--primary); font-size:2rem;">Get in Touch</h3>
+                <div class="contact-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Address</strong>
+                        <p>Avenue 3, Bandra Kurla Complex, Mumbai - 400051</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+91 98765 43210<br>+91 22 1234 5678</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>info@olivecafebarbkc.com</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Opening Hours</strong>
+                        <p>Mon-Fri: 11:00 AM - 12:00 AM<br>Sat-Sun: 10:00 AM - 1:00 AM<br>Bar: 12:00 PM - 12:30 AM</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top:30px;">
+                    <h4 style="color:var(--primary);">Follow Us</h4>
+                    <div style="display:flex; gap:15px; margin-top:10px;">
+                        <a href="#" style="width:45px;height:45px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition);" onmouseover="this.style.background='var(--accent)'" onmouseout="this.style.background='var(--secondary)'">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" style="width:45px;height:45px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition);" onmouseover="this.style.background='var(--accent)'" onmouseout="this.style.background='var(--secondary)'">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" style="width:45px;height:45px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition);" onmouseover="this.style.background='var(--accent)'" onmouseout="this.style.background='var(--secondary)'">
+                            <i class="fab fa-zomato"></i>
+                        </a>
+                        <a href="#" style="width:45px;height:45px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;color:white;transition:var(--transition);" onmouseover="this.style.background='var(--accent)'" onmouseout="this.style.background='var(--secondary)'">
+                            <i class="fab fa-swyg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="color:var(--primary); font-size:2rem;">Send a Message</h3>
+                <form id="contactForm" onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <input type="text" id="contactName" placeholder="Your Name *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contactEmail" placeholder="Your Email *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="contactPhone" placeholder="Phone Number">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="contactSubject" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contactMessage" placeholder="Your Message *" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <div style="margin-top:60px;">
+            <h3 style="color:var(--primary); text-align:center; font-size:2rem;">Frequently Asked Questions</h3>
+            <div style="max-width:800px; margin:30px auto;">
+                <div class="faq-item active">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you offer vegetarian options?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we have an extensive vegetarian menu including vegan and gluten-free options. Please inform our staff about any dietary requirements.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I book a private dining room?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! We have private dining rooms available for special occasions and business meetings. Please contact us directly for bookings.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you offer delivery?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can order through Zomato and Swiggy. Click on the "Order Online" button on our homepage.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is there parking available?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we have valet parking available for our guests at Avenue 3, BKC.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Map -->
+        <div style="margin-top:40px;">
+            <h3 style="color:var(--primary); text-align:center; font-size:2rem;">Find Us</h3>
+            <div class="map-container" style="margin-top:20px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.194678949845!2d72.8693577!3d19.0696583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzEwLjgiTiA3MsKwNTInMTkuNyJF!5e0!3m2!1sen!2sin!4v1699984000000!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h3>Olive Cafe & Bar, BKC</h3>
+                <p style="opacity:0.7;">A taste of the Mediterranean in the heart of Mumbai's BKC.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-zomato"></i></a>
+                    <a href="#"><i class="fab fa-swyg"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul style="list-style:none; opacity:0.7; line-height:2.5;">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reservation">Reservation</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> Avenue 3, BKC, Mumbai</p>
+                <p><i class="fas fa-phone" style="color:var(--accent);"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope" style="color:var(--accent);"></i> info@olivecafebarbkc.com</p>
+            </div>
+            <div>
+                <h3>Opening Hours</h3>
+                <p>Mon-Fri: 11:00 AM - 12:00 AM</p>
+                <p>Sat-Sun: 10:00 AM - 1:00 AM</p>
+                <p style="margin-top:10px;">Bar: 12:00 PM - 12:30 AM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Olive Cafe & Bar, BKC. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div id="successModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:10000; align-items:center; justify-content:center;">
+    <div style="background:white; padding:40px; border-radius:12px; max-width:400px; text-align:center;">
+        <i class="fas fa-check-circle" style="font-size:4rem; color:#27ae60;"></i>
+        <h2 style="color:var(--primary); margin-top:15px;">Success!</h2>
+        <p id="successMessage" style="opacity:0.7; margin:15px 0;"></p>
+        <button onclick="closeModal()" class="btn-primary" style="margin-top:10px;">Close</button>
+    </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== PRELOADER =====
+window.addEventListener('load', function() {
+    setTimeout(function() {
+        document.getElementById('preloader').classList.add('hidden');
+    }, 500);
+});
+
+// ===== NAVIGATION =====
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', function() {
+    this.classList.toggle('active');
+    navLinks.classList.toggle('active');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+    });
+});
+
+// Active link highlighting
+const sections = document.querySelectorAll('section[id]');
+const navLinksAll = document.querySelectorAll('.nav-links a:not(.btn-reserve)');
+
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 200;
+        if (window.pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+        }
+    });
+    navLinksAll.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+        }
+    });
+    
+    // Navbar shadow
+    const navbar = document.getElementById('navbar');
+    if (window.pageYOffset > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    if (window.pageYOffset > 500) {
+        backToTop.classList.add('visible');
+    } else {
+        backToTop.classList.remove('visible');
+    }
+});
+
+// Back to top
+document.getElementById('backToTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===== FEATURED DISHES CAROUSEL =====
+const featuredDishes = [
+    { name: 'Truffle Mushroom Risotto', desc: 'Creamy risotto with wild mushrooms and truffle oil', price: '₹675', image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400', veg: true, chef: true },
+    { name: 'Grilled Sea Bass', desc: 'Fresh sea bass with lemon butter sauce', price: '₹895', image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400', veg: false, chef: true },
+    { name: 'Moroccan Lamb Tagine', desc: 'Slow-cooked lamb with apricots and aromatic spices', price: '₹875', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400', veg: false, chef: true },
+    { name: 'Baklava', desc: 'Layers of filo pastry with honey and nuts', price: '₹395', image: 'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?w=400', veg: true, chef: true },
+    { name: 'Mediterranean Mezze Board', desc: 'Selection of 5 dips with flatbreads', price: '₹650', image: 'https://images.unsplash.com/photo-1544725121-be3bf52e2dc8?w=400', veg: true, chef: true },
+    { name: 'Olive Martini', desc: 'Gin, dry vermouth, and olive brine', price: '₹625', image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400', veg: false, chef: false }
+];
+
+const carouselTrack = document.getElementById('carouselTrack');
+const carouselDots = document.getElementById('carouselDots');
+let currentSlide = 0;
+let slideInterval;
+
+function renderCarousel() {
+    carouselTrack.innerHTML = '';
+    featuredDishes.forEach(dish => {
+        const card = document.createElement('div');
+        card.className = 'dish-card';
+        card.innerHTML = `
+            <img src="${dish.image}" alt="${dish.name}" loading="lazy">
+            <div class="dish-info">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>${dish.name}</h3>
+                    <span class="price">${dish.price}</span>
+                </div>
+                <p>${dish.desc}</p>
+                <div style="display:flex; gap:10px; margin-top:5px;">
+                    <span style="font-size:0.8rem; background:${dish.veg ? '#27ae60' : '#e74c3c'}; color:white; padding:2px 10px; border-radius:50px;">
+                        ${dish.veg ? 'Veg' : 'Non-Veg'}
+                    </span>
+                    ${dish.chef ? '<span style="font-size:0.8rem; background:var(--accent); color:white; padding:2px 10px; border-radius:50px;">Chef\'s Special</span>' : ''}
+                </div>
+            </div>
+        `;
+        carouselTrack.appendChild(card);
+    });
+    
+    // Dots
+    const totalSlides = Math.ceil(featuredDishes.length / 3);
+    carouselDots.innerHTML = '';
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.classList.toggle('active', i === 0);
+        dot.addEventListener('click', () => goToSlide(i));
+        carouselDots.appendChild(dot);
+    }
+}
+
+function goToSlide(index) {
+    const total = Math.ceil(featuredDishes.length / 3);
+    currentSlide = Math.max(0, Math.min(index, total - 1));
+    const offset = currentSlide * 100;
+    carouselTrack.style.transform = `translateX(-${offset}%)`;
+    document.querySelectorAll('.carousel-dots button').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+    });
+    resetAutoSlide();
+}
+
+function resetAutoSlide() {
+    clearInterval(slideInterval);
+    slideInterval = setInterval(() => {
+        const total = Math.ceil(featuredDishes.length / 3);
+        goToSlide((currentSlide + 1) % total);
+    }, 5000);
+}
+
+renderCarousel();
+resetAutoSlide();
+
+// ===== MENU DATA =====
+const menuData = [
+    { name: 'Hummus Trio', category: 'Starters', desc: 'Classic, Beetroot, and Edamame hummus with warm pita', price: '₹495', image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400', veg: true, chef: true, new: false },
+    { name: 'Bruschetta Platter', category: 'Starters', desc: 'Toasted sourdough with tomatoes, basil, and balsamic', price: '₹425', image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=400', veg: true, chef: false, new: false },
+    { name: 'Crispy Calamari', category: 'Starters', desc: 'Tender calamari with spicy marinara sauce', price: '₹595', image: 'https://images.unsplash.com/photo-1585515325317-1a83c6b58b62?w=400', veg: false, chef: false, new: false },
+    { name: 'Lamb Kofta', category: 'Starters', desc: 'Minced lamb skewers with tahini sauce', price: '₹625', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400', veg: false, chef: true, new: false },
+    { name: 'Greek Salad', category: 'Main Course', desc: 'Cucumbers, tomatoes, olives, feta with oregano', price: '₹425', image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400', veg: true, chef: false, new: false },
+    { name: 'Truffle Mushroom Risotto', category: 'Main Course', desc: 'Creamy risotto with wild mushrooms and truffle oil', price: '₹675', image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400', veg: true, chef: true, new: false },
+    { name: 'Grilled Sea Bass', category: 'Main Course', desc: 'Fresh sea bass with lemon butter sauce', price: '₹895', image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400', veg: false, chef: true, new: false },
+    { name: 'Moroccan Lamb Tagine', category: 'Main Course', desc: 'Slow-cooked lamb with apricots and spices', price: '₹875', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400', veg: false, chef: true, new: false },
+    { name: 'Margherita Pizza', category: 'Main Course', desc: 'San Marzano tomatoes, fresh mozzarella, basil', price: '₹550', image: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=400', veg: true, chef: false, new: false },
+    { name: 'Baklava', category: 'Desserts', desc: 'Filo pastry with honey, nuts, and rose water', price: '₹395', image: 'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?w=400', veg: true, chef: true, new: false },
+    { name: 'Chocolate Lava Cake', category: 'Desserts', desc: 'Warm chocolate cake with molten center', price: '₹425', image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400', veg: true, chef: false, new: false },
+    { name: 'Tiramisu', category: 'Desserts', desc: 'Coffee-soaked ladyfingers with mascarpone', price: '₹395', image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400', veg: true, chef: false, new: false },
+    { name: 'Olive Martini', category: 'Bar', desc: 'Gin, dry vermouth, and olive brine', price: '₹625', image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400', veg: false, chef: false, new: false },
+    { name: 'BKC Spritz', category: 'Bar', desc: 'Aperol, prosecco, soda, and orange', price: '₹595', image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400', veg: true, chef: false, new: true },
+    { name: 'Classic Cappuccino', category: 'Beverages', desc: 'Double espresso with steamed milk', price: '₹250', image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400', veg: true, chef: false, new: false },
+    { name: 'Berry Blast Smoothie', category: 'Beverages', desc: 'Mixed berries, banana, and yogurt', price: '₹325', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400', veg: true, chef: false, new: true }
+];
+
+// ===== RENDER MENU =====
+const menuGrid = document.getElementById('menuGrid');
+let currentFilter = 'all';
+let searchQuery = '';
+
+function renderMenu() {
+    const filtered = menuData.filter(item => {
+        const matchFilter = currentFilter === 'all' || item.category === currentFilter;
+        const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchFilter && matchSearch;
+    });
+    
+    if (filtered.length === 0) {
+        menuGrid.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:40px; opacity:0.7;">No dishes found matching your criteria.</p>';
+        return;
+    }
+    
+    menuGrid.innerHTML = '';
+    filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'menu-item';
+        div.innerHTML = `
+            ${item.chef ? '<span class="badge badge-chef">Chef\'s Special</span>' : ''}
+            ${item.new ? '<span class="badge badge-new">New</span>' : ''}
+            <img src="${item.image}" alt="${item.name}" loading="lazy">
+            <div class="item-info">
+                <div class="item-header">
+                    <h3>
+                        <span class="veg-indicator ${item.veg ? 'veg' : 'non-veg'}"></span>
+                        ${item.name}
+                    </h3>
+                    <span class="price">${item.price}</span>
+                </div>
+                <p>${item.desc}</p>
+            </div>
+        `;
+        menuGrid.appendChild(div);
+    });
+}
+
+// Menu filters
+document.querySelectorAll('#menuFilters button').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('#menuFilters button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentFilter = this.dataset.filter;
+        renderMenu();
+    });
+});
+
+// Menu search
+document.getElementById('menuSearch').addEventListener('input', function() {
+    searchQuery = this.value;
+    renderMenu();
+});
+
+// ===== GALLERY =====
+const galleryImages = [
+    { category: 'interior', url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600', title: 'Main Dining Area' },
+    { category: 'interior', url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600', title: 'Dining Room' },
+    { category: 'food', url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600', title: 'Signature Dishes' },
+    { category: 'food', url: 'https://images.unsplash.com/photo-1544725121-be3bf52e2dc8?w=600', title: 'Mezze Platter' },
+    { category: 'events', url: 'https://images.unsplash.com/photo-1530023367847-a683933f4172?w=600', title: 'Private Events' },
+    { category: 'bar', url: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600', title: 'Bar Area' },
+    { category: 'bar', url: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600', title: 'Signature Cocktails' },
+    { category: 'outdoor', url: 'https://images.unsplash.com/photo-1526366904539-41e3a14afe5f?w=600', title: 'Outdoor Seating' },
+    { category: 'food', url: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600', title: 'Truffle Risotto' },
+    { category: 'interior', url: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600', title: 'Elegant Interior' },
+    { category: 'food', url: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600', title: 'Lamb Tagine' },
+    { category: 'events', url: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600', title: 'Special Events' },
+    { category: 'bar', url: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600', title: 'Cocktail Selection' },
+    { category: 'outdoor', url: 'https://images.unsplash.com/photo-1526366904539-41e3a14afe5f?w=600', title: 'Terrace Dining' },
+    { category: 'food', url: 'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?w=600', title: 'Baklava Dessert' },
+    { category: 'interior', url: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600', title: 'Cozy Corner' },
+    { category: 'events', url: 'https://images.unsplash.com/photo-1530023367847-a683933f4172?w=600', title: 'Corporate Events' },
+    { category: 'food', url: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600', title: 'Pizza Selection' },
+    { category: 'bar', url: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=600', title: 'Bar Lounge' },
+    { category: 'outdoor', url: 'https://images.unsplash.com/photo-1572729588327-a65b3d8a3188?w=600', title: 'Outdoor Dining' }
+];
+
+const galleryMasonry = document.getElementById('galleryMasonry');
+let galleryFilter = 'all';
+
+function renderGallery() {
+    const filtered = galleryImages.filter(img => galleryFilter === 'all' || img.category === galleryFilter);
+    galleryMasonry.innerHTML = '';
+    filtered.forEach(img => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.innerHTML = `
+            <img src="${img.url}" alt="${img.title}" loading="lazy">
+            <div class="overlay">
+                <h4>${img.title}</h4>
+                <p style="font-size:0.8rem; opacity:0.8;">${img.category}</p>
+            </div>
+        `;
+        div.addEventListener('click', () => openLightbox(img.url));
+        galleryMasonry.appendChild(div);
+    });
+}
+
+// Gallery filters
+document.querySelectorAll('#galleryFilters button').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('#galleryFilters button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        galleryFilter = this.dataset.filter;
+        renderGallery();
+    });
+});
+
+// Lightbox
+function openLightbox(imageUrl) {
+    const lightbox = document.createElement('div');
+    lightbox.style.cssText = `
+        position:fixed; top:0; left:0; width:100%; height:100%;
+        background:rgba(0,0,0,0.9); display:flex; align-items:center;
+        justify-content:center; z-index:10000; cursor:pointer;
+    `;
+    lightbox.innerHTML = `
+        <img src="${imageUrl}" style="max-width:90%; max-height:90%; object-fit:contain;">
+        <button style="position:absolute; top:20px; right:30px; background:transparent; border:none; color:white; font-size:2rem; cursor:pointer;">&times;</button>
+    `;
+    lightbox.addEventListener('click', function(e) {
+        if (e.target === this) this.remove();
+    });
+    lightbox.querySelector('button').addEventListener('click', () => lightbox.remove());
+    document.body.appendChild(lightbox);
+}
+
+renderGallery();
+
+// ===== RESERVATION =====
+let guestCount = 2;
+
+function updateGuests(delta) {
+    guestCount = Math.max(1, Math.min(20, guestCount + delta));
+    document.getElementById('guestCount').textContent = guestCount;
+    document.getElementById('guests').value = guestCount;
+}
+
+// Set min date to tomorrow
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.getElementById('resDate');
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.min = tomorrow.toISOString().split('T')[0];
+    dateInput.value = tomorrow.toISOString().split('T')[0];
+});
+
+function handleReservation(e) {
+    e.preventDefault();
+    const name = document.getElementById('resName').value.trim();
+    const phone = document.getElementById('resPhone').value.trim();
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    
+    if (!name || !phone || !date || !time) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+    
+    showSuccess('Your table has been booked successfully! We\'ll send a confirmation to your phone.');
+    e.target.reset();
+    document.getElementById('guestCount').textContent = '2';
+    document.getElementById('guests').value = '2';
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('resDate').value = tomorrow.toISOString().split('T')[0];
+}
+
+function handleContact(e) {
+    e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+    
+    if (!name || !email || !message) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+    
+    showSuccess('Your message has been sent! We\'ll get back to you within 24 hours.');
+    e.target.reset();
+}
+
+function showSuccess(message) {
+    document.getElementById('successMessage').textContent = message;
+    document.getElementById('successModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('successModal').style.display = 'none';
+}
+
+function toggleFaq(element) {
+    const item = element.parentElement;
+    item.classList.toggle('active');
+    const icon = element.querySelector('i');
+    icon.classList.toggle('fa-chevron-down');
+    icon.classList.toggle('fa-chevron-up');
+}
+
+function downloadMenu() {
+    alert('PDF menu download will be available soon. Please check back later.');
+}
+
+// ===== SCROLL ANIMATIONS (Intersection Observer) =====
+const observerOptions = { threshold: 0.1 };
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.dish-card, .testimonial-card, .menu-item, .gallery-item, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'all 0.6s ease';
+    observer.observe(el);
+});
+
+// ===== ORDER ONLINE BUTTON =====
+// Add Order Online button to navbar
+const orderBtn = document.createElement('a');
+orderBtn.href = 'https://zomato.com';
+orderBtn.target = '_blank';
+orderBtn.className = 'btn-reserve';
+orderBtn.style.background = '#e23744';
+orderBtn.textContent = 'Order Online';
+document.querySelector('.nav-links').appendChild(orderBtn);
+
+console.log('🍷 Olive Cafe & Bar, BKC - Website Loaded Successfully!');
+console.log('📍 Avenue 3, Bandra Kurla Complex, Mumbai');
+</script>
+</body>
+</html>
